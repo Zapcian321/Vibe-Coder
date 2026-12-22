@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survivor Shooter Skill Tree</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Start Screen Overlay -->
+    <div id="start-screen-overlay" class="overlay">
+        <div class="overlay-content">
+            <h1>Survivor Shooter</h1>
+            <p>Defeat enemies, earn currency, and unlock powerful upgrades!</p>
+            <button id="start-game-btn">Start Game</button>
+        </div>
+    </div>
+
+    <main class="game-container">
+        <div class="game-hud">
+            <span>Coins: <strong id="currency-display">0</strong></span>
+            <span>Health: <strong id="health-display">100</strong></span>
+            <button id="skill-tree-btn">Skill Tree</button>
+        </div>
+
+        <!-- Interactive Canvas for Game -->
+        <canvas id="game-canvas" width="800" height="500"></canvas>
+    </main>
+
+    <!-- Skill Tree Main Menu Overlay -->
+    <div id="skill-tree-overlay" class="overlay hidden">
+        <div class="overlay-content">
+            <h2>Skill Tree</h2>
+            <p>Choose a special branch to view its upgrades!</p>
+            <div class="feature-cards-container">
+                <button class="branch-btn" data-branch="meteors">Branch 1: Meteors</button>
+                <button class="branch-btn" data-branch="electric">Branch 2: Electricity</button>
+                <button class="branch-btn" data-branch="spikes">Branch 3: Spikes</button>
+                <button class="branch-btn" data-branch="katana">Branch 4: Katana</button>
+                <button class="branch-btn" data-branch="multishot">Branch 5: Multi-shot</button>
+            </div>
+            <button id="close-overlay-btn">Resume Game</button>
+        </div>
+    </div>
+
+    <!-- Specific Branch Skill Tree Detail Overlay -->
+    <div id="branch-detail-overlay" class="overlay hidden">
+        <div class="overlay-content">
+            <h2 id="branch-title">Branch Title</h2>
+            <p id="branch-desc">Upgrade path for this branch.</p>
+            <div class="feature-cards-container">
+                <div class="feature-card">Upgrade Tier 1 (Locked)</div>
+                <div class="feature-card">Upgrade Tier 2 (Locked)</div>
+            </div>
+            <button id="back-to-branches-btn">Back to Branches</button>
+            <button id="close-branch-overlay-btn">Resume Game</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
