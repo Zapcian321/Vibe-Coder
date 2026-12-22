@@ -1,62 +1,85 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Survivor Shooter Skill Tree</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <!-- Start Screen Overlay -->
-    <div id="start-screen-overlay" class="overlay">
-        <div class="overlay-content">
-            <h1>Survivor Shooter</h1>
-            <p>Defeat enemies, earn currency, and unlock powerful upgrades!</p>
-            <button id="start-game-btn">Start Game</button>
-        </div>
-    </div>
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #111;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
 
-    <main class="game-container">
-        <div class="game-hud">
-            <span>Coins: <strong id="currency-display">0</strong></span>
-            <span>Health: <strong id="health-display">100</strong></span>
-            <button id="skill-tree-btn">Skill Tree</button>
-        </div>
+.hero {
+    text-align: center;
+    margin-bottom: 1rem;
+}
 
-        <!-- Interactive Canvas for Game -->
-        <canvas id="game-canvas" width="800" height="500"></canvas>
-    </main>
+.game-container {
+    position: relative;
+    border: 2px solid #444;
+    background-color: #222;
+}
 
-    <!-- Skill Tree Main Menu Overlay -->
-    <div id="skill-tree-overlay" class="overlay hidden">
-        <div class="overlay-content">
-            <h2>Skill Tree</h2>
-            <p>Choose a special branch to view its upgrades!</p>
-            <div class="feature-cards-container">
-                <button class="branch-btn" data-branch="meteors">Branch 1: Meteors</button>
-                <button class="branch-btn" data-branch="electric">Branch 2: Electricity</button>
-                <button class="branch-btn" data-branch="spikes">Branch 3: Spikes</button>
-                <button class="branch-btn" data-branch="katana">Branch 4: Katana</button>
-                <button class="branch-btn" data-branch="multishot">Branch 5: Multi-shot</button>
-            </div>
-            <button id="close-overlay-btn">Resume Game</button>
-        </div>
-    </div>
+.game-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #2a2a40;
+    border-bottom: 3px solid #00ffcc;
+}
 
-    <!-- Specific Branch Skill Tree Detail Overlay -->
-    <div id="branch-detail-overlay" class="overlay hidden">
-        <div class="overlay-content">
-            <h2 id="branch-title">Branch Title</h2>
-            <p id="branch-desc">Upgrade path for this branch.</p>
-            <div class="feature-cards-container">
-                <div class="feature-card">Upgrade Tier 1 (Locked)</div>
-                <div class="feature-card">Upgrade Tier 2 (Locked)</div>
-            </div>
-            <button id="back-to-branches-btn">Back to Branches</button>
-            <button id="close-branch-overlay-btn">Resume Game</button>
-        </div>
-    </div>
+canvas {
+    display: block;
+    background-color: #000;
+}
 
-    <script src="script.js"></script>
-</body>
-</html>
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    background-color: #222;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+}
+
+.feature-cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.feature-card,
+.branch-btn {
+    background-color: #444;
+    color: #fff;
+    padding: 12px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.branch-btn:hover {
+    background-color: #555;
+}
